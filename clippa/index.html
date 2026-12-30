@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Clippa | Brandon Young</title>
-<meta name="description" content="A pipeline that turns long livestreams into reviewed, captioned, scheduled YouTube videos and Shorts: how it works, what it costs, and the decisions behind it.">
-<meta property="og:title" content="Clippa: livestreams in, reviewed YouTube videos out">
-<meta property="og:description" content="A pipeline that turns long livestreams into reviewed, captioned, scheduled YouTube videos and Shorts: how it works, what it costs, and the decisions behind it.">
+<meta name="description" content="A pipeline that turns long livestreams into captioned, scheduled YouTube videos and Shorts: how it works, what it costs, and the decisions behind it.">
+<meta property="og:title" content="Clippa: livestreams in, YouTube videos out">
+<meta property="og:description" content="A pipeline that turns long livestreams into captioned, scheduled YouTube videos and Shorts: how it works, what it costs, and the decisions behind it.">
 <meta property="og:image" content="https://byvfx.github.io/clippa/og.png">
 <meta property="og:url" content="https://byvfx.github.io/clippa/">
 <meta name="twitter:card" content="summary_large_image">
@@ -186,7 +186,7 @@ img { max-width: 100%; }
     <div class="stack">
       <div class="eyebrow">Case study · media automation · 2026</div>
       <h1>Clippa</h1>
-      <p class="lede">A pipeline that turns long livestreams into reviewed, captioned, scheduled YouTube videos and Shorts. It records, transcribes, finds the moments worth keeping, cuts them, writes titles and cover art, sends everything to a person for approval, and uploads on a schedule.</p>
+      <p class="lede">A pipeline that turns long livestreams into captioned, scheduled YouTube videos and Shorts. It records, transcribes, finds the moments worth keeping, cuts them, writes titles and cover art, puts every cut up for review, and uploads on a schedule. Strong cuts can approve themselves if nobody objects within two hours.</p>
       <div class="byline"><span><strong>Brandon Young</strong>, design and engineering</span><span>Solo project, built Oct–Nov 2026</span><span>Python · runs unattended on a home NAS and the cloud</span><span>MIT licensed · command: <code>clipper</code></span></div>
     </div>
 
@@ -214,7 +214,7 @@ img { max-width: 100%; }
       <div class="eyebrow">The problem</div>
       <h2>Hours of footage, a few minutes worth keeping</h2>
       <p>A live show runs four to ten hours, several nights a week. The good parts are scattered through it: a two-minute rant, a twenty-minute topic, a ten-second line that works as a Short. Finding and cutting them by hand takes longer than the show itself, and the channel needs a steady flow of uploads that read as if a person wrote them.</p>
-      <p>Clipper does the finding, cutting and packaging automatically and leaves one decision to people: whether each piece goes out. Every item arrives in review with its video, title, description, chapters and cover. A reviewer approves it, rejects it, or leaves a note, and a note triggers a re-cut.</p>
+      <p>Clipper does the finding, cutting and packaging automatically, so the decision left for people is what goes out. Every item arrives in review with its video, title, description, chapters and cover. A reviewer approves it, rejects it, or leaves a note, and a note triggers a re-cut. Cuts that score high enough don't have to wait for one.</p>
     </div>
   </section>
 
@@ -286,8 +286,9 @@ img { max-width: 100%; }
   <section class="stack-lg">
     <div class="stack col">
       <div class="eyebrow">Review</div>
-      <h2>Nothing goes out until a person says so</h2>
+      <h2>Strong cuts can go out on their own. Low scorers wait for a person</h2>
       <p>Kitsu holds every decision, with one production per show and one episode per stream. The Discord bot mirrors each item as a card with buttons, so a reviewer can approve from a phone. The war room is the full review desk. All three act through the same code path, so a click in one place shows up in the other two.</p>
+      <p>A show can also approve by silence. A Short or segment that scores high enough and passes its checks approves itself after two hours if nobody has touched it. Pre-show videos skip the wait and go once their checks pass. Low scorers, compilations, stories and one-offs always wait for a person, and so does anything a person has held, edited or left a note on.</p>
     </div>
 
     <div class="flowline" aria-label="Review flow">
