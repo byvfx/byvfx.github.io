@@ -19,9 +19,9 @@ FEAT = dict(
     rel="v0.3.0",
     lic="MIT",
     desc=(
-        "A pipeline that turns long livestreams into reviewed, captioned, "
-        "scheduled YouTube videos and Shorts. It runs unattended, and a person "
-        "reviews everything before it goes out."
+        "A pipeline that turns long livestreams into captioned, scheduled "
+        "YouTube videos and Shorts. It runs unattended: strong cuts can approve "
+        "themselves after two hours, and low scorers wait for a person."
     ),
     stages=[
         "record", "transcribe", "signals", "score", "segments", "cut", "meta",
