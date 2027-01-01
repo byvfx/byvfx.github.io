@@ -6,7 +6,8 @@ VFX work is on [byvfx.com](https://byvfx.com).
 
 ## Pages
 
-- `/` is the homepage: project gallery, research, VFX tools, and smaller projects.
+- `/` is the homepage: project gallery, research, field notes, VFX tools, and smaller projects.
+- `/notes/blood-panel/` is Field Note 001 about Blood and Houdini.
 - `/clippa/` is the Clippa case study.
 
 The site is static HTML for GitHub Pages (`.nojekyll`). IBM Plex is loaded from the local files in `fonts/`.

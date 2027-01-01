@@ -6,8 +6,17 @@
 small,.label,button{font:12px/1.5 M,monospace;text-transform:uppercase;letter-spacing:1px}.label,b{color:#ff804b}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6vw,94px);line-height:1.05;letter-spacing:-.065em;margin:22px 0}p{color:#c0c2bf}.hero p{max-width:430px;font-size:20px;color:#dededb}.bar{position:absolute;bottom:30px;left:4%;right:4%}.controls{gap:10px}button{cursor:pointer;border:1px solid #ffffff66;border-radius:50%;background:#15151588;color:white;width:44px;height:44px;font-size:21px}.controls small{margin-right:14px}section{padding-top:65px}h2{font-size:38px;letter-spacing:-.045em;margin-bottom:24px}h3{font-size:28px;letter-spacing:-.035em;line-height:1.18;margin:12px 0}.grid,.feature{display:grid;grid-template-columns:1fr 1fr;gap:26px}.feature{grid-template-columns:1.6fr 1fr;align-items:center;gap:4%}.media{width:100%;display:block}.links{margin-top:20px;display:flex;gap:24px;flex-wrap:wrap;font-size:15px}.shot{width:100%;aspect-ratio:1.78;object-fit:cover;display:block;background:#222;margin-bottom:20px}.grid p{max-width:52ch}.row{border-top:1px solid #393a39;display:grid;grid-template-columns:64px 1fr 24px;align-items:center;padding:22px 0;gap:16px}.row img,.icon{width:60px;height:60px;object-fit:contain;background:#232425;border-radius:12px}.icon{display:grid;place-items:center;font:21px M;color:#ff9469}.row h3{margin:0 0 5px;font-size:22px}.row p{font-size:16px}footer{margin-top:72px;border-top:1px solid #444;padding:34px 0 50px;font-size:15px;flex-wrap:wrap}
 @media(max-width:760px){header{height:70px}nav{gap:16px;font-size:14px}nav a:nth-child(3){display:none}.hero{padding:28px 20px 190px;justify-content:start;min-height:480px}.hero>img{width:100%;height:60%;top:auto;bottom:0}.hero:after{background:linear-gradient(#181919 41%,transparent 75%,#111d)}h1{font-size:clamp(34px,10.9vw,65px);margin:16px 0}.hero p{font-size:17px}.bar{bottom:16px;gap:6px}.bar a{font-size:13px}.controls small{display:none}.grid,.feature{grid-template-columns:1fr;gap:24px}section{padding-top:42px}h2{font-size:32px}.row{grid-template-columns:46px 1fr 14px;gap:12px}.row img,.icon{width:46px;height:46px}.brand{font-size:19px;gap:5px}header{gap:6px}.logo{width:21px}nav{gap:10px}footer{gap:14px}}
 .stage{display:inline-block;vertical-align:middle;margin-left:12px;padding:3px 8px;border:1px solid #ff804b66;border-radius:5px;color:#ffaf89;font:11px/1.45 M,monospace;letter-spacing:0;text-transform:uppercase}#caption{text-align:right}#caption .stage{background:#171717df}@media(max-width:760px){#caption .stage,.row .stage{display:block;width:fit-content;margin:5px 0}#caption .stage{margin-left:auto}.stage{font-size:10px;margin-left:7px}}
-</style>
-<header><a class=brand href="#"><i class=logo></i>BYVFX</a><nav><a href="#research">Research</a><a href="#work">Tools</a><a href="https://byvfx.com">VFX reel ↗</a><a href="https://github.com/byvfx">GitHub ↗</a></nav></header>
+.glass{fill:#fff6f7}.blood{fill:#6d0616}.surface{fill:#96142a}.shine{stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.45}.ridge{stroke:#000;stroke-opacity:.16;stroke-width:3}.captop{fill:#fff;fill-opacity:.28}
+.tubes{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;position:relative;isolation:isolate;padding:0 3%}
+.tubes:before,.tubes:after{content:'';position:absolute;inset:35% 0 auto;background:#65565a;height:7%;border-radius:4px;z-index:-1}
+.tubes:after{inset:auto 0 6%;background:#d8c8c6;height:10%;box-shadow:0 5px #8d797a}
+.tubes svg{width:84%;display:block;margin:auto}
+#notes>a{display:grid;grid-template-columns:1fr 42%;background:#1d1e1f;align-items:center;gap:6%;padding:4%}
+#notes h3{font-size:clamp(28px,3vw,43px);letter-spacing:-.045em}
+#notes strong{display:block;margin-top:20px;font-size:16px}
+@media(max-width:760px){#notes>a{grid-template-columns:1fr;gap:35px;padding:7%}#notes .tubes{grid-row:1}header nav a:nth-child(4){display:none}header nav a:nth-child(3){display:block}header nav{font-size:13px}}
+@media(max-width:420px){header nav a:last-child{display:none}}</style>
+<header><a class=brand href="#"><i class=logo></i>BYVFX</a><nav><a href="#research">Research</a><a href="#notes">Field notes</a><a href="#work">Tools</a><a href="https://byvfx.com">VFX reel ↗</a><a href="https://github.com/byvfx">GitHub ↗</a></nav></header>
 <main><div class=hero id=about><img id=art alt=""><small class=label>VFX artist &nbsp; / &nbsp; Software developer</small><h1>Brandon Young<b>.</b></h1><p>I build tools for VFX and experiment with computer graphics, physics, and machine learning. Everything I can share is open source.</p>
 <div class=bar><div class=controls><small id=count></small><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div><a id=caption aria-live=polite></a></div></div>
 <section id=research><h2>Research</h2>
@@ -16,7 +25,39 @@ small,.label,button{font:12px/1.5 M,monospace;text-transform:uppercase;letter-sp
 <div><small class=label>Physics / Houdini</small><h3>RODEO</h3><p>Could a solver built for cloth help me break a wall in Houdini? I adapted NeDO’s collision detection and friction model for rigid bodies. Its learned optimizer didn’t carry over, so I used Newton’s method to solve for motion with breakable bonds and joints.</p>
 <div class=links><a href="https://byvfx.github.io/rodeo/">Watch the shots and explore benchmarks ↗</a><a href="https://github.com/byvfx/rodeo">Source code ↗</a></div></div></article><div class=feature><div><img class=media id=wall alt="A simulated wall breaking beside the model readout"><div class=links><button style="border-radius:3px;width:auto;height:auto;padding:5px 12px" id=pause>Pause</button><small style="align-self:center">JEPA-RBD &nbsp; / &nbsp; Fracture test</small></div></div>
 <div><small class=label>Machine learning × Physics</small><h3>Can a model tell when a wall breaks?</h3><p>I used my rigid-body solver, RODEO, to test whether a model could pick up on broken bonds by learning to predict what happens next. The first run fell short of my benchmark. Magenta shows where the model got it wrong.</p><div class=links><a href="https://github.com/byvfx/jepa-rbd">Read the experiment ↗</a><a href="https://github.com/byvfx/rodeo">Explore RODEO ↗</a></div></div></div></section>
-<section id=work><h2>Tools for artists</h2><div class=grid>
+<section id="notes"><h2>Field notes</h2><a href="/notes/blood-panel/"><div><small class=label>001 &nbsp; / &nbsp; Blood + Houdini &nbsp; / &nbsp; 4 min read</small><h3>I spent three days building things in Blood</h3><p>Eight command-line tools, a million points in Houdini, and a few things I learned along the way.</p><strong>Read the field note →</strong></div><div class=tubes><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 119q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="119" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#8e6bbf"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 104q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="104" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#e0a526"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 134q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="134" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#3f9a5f"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 94q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="94" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#d8483e"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 124q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="124" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#4b86c9"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 110q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="110" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#8b9096"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 129q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="129" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#d9782d"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 114q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="114" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#2f9c95"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></div></a></section><section id=work><h2>Tools for artists</h2><div class=grid>
 <a href="https://byvfx.github.io/floki/"><img class=shot id=floki alt="An EXR sequence open in Floki"><small class=label>Rust / OpenEXR</small><h3>Floki ↗<span class=stage>Active development</span></h3><p>Scrub through a sequence, isolate a pass, and compare two renders pixel by pixel.</p></a>
 <a href="https://byvfx.github.io/bif/"><img class=shot id=bif alt="Animal Logic’s ALab scene in BIF"><small class=label>Rust / OpenUSD</small><h3>BIF ↗<span class=stage>Early development</span></h3><p>Assemble a scene from USD layers, scatter geometry, and render it with a built-in path tracer.</p></a></div></section>
 <section><h2>More from the workshop</h2>

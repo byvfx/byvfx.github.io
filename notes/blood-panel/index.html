@@ -1,0 +1,138 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Brandon Young on building eight command-line tools in Blood and testing a noise function on a million points in Houdini."><title>I spent three days building things in Blood · BYVFX</title>
+<style>
+@font-face{font-family:P;src:url(/fonts/8b1c6741c8.woff2)}@font-face{font-family:P;font-weight:600;src:url(/fonts/IBMPlexSans-SemiBold.woff2)}@font-face{font-family:M;src:url(/fonts/cf8d2b0e86.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#131414;color:#faf9f5;font:17px/1.48 P,Arial}a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ff824b}header,nav,.bar,footer,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}header,main,footer{width:min(89%,1280px);margin:auto}header{height:84px;font-size:15px}.brand{font:bold 23px P;letter-spacing:-1px;gap:11px}.logo{width:28px;height:22px;background:repeating-linear-gradient(112deg,#ff753f 0 6px,transparent 6px 10px);transform:skew(-1deg);clip-path:polygon(29% 0,100% 0,71% 100%,0 100%)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#212221;min-height:490px;display:flex;flex-direction:column;justify-content:center;padding:5% 4% 10%}.hero>img,.hero:after{position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:'';width:100%;z-index:-1;background:linear-gradient(90deg,#181919 0%,#181919f5 26%,transparent 76%),linear-gradient(transparent 55%,#111c)}
+small,.label,button{font:12px/1.5 M,monospace;text-transform:uppercase;letter-spacing:1px}.label,b{color:#ff804b}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6vw,94px);line-height:1.05;letter-spacing:-.065em;margin:22px 0}p{color:#c0c2bf}.hero p{max-width:430px;font-size:20px;color:#dededb}.bar{position:absolute;bottom:30px;left:4%;right:4%}.controls{gap:10px}button{cursor:pointer;border:1px solid #ffffff66;border-radius:50%;background:#15151588;color:white;width:44px;height:44px;font-size:21px}.controls small{margin-right:14px}section{padding-top:65px}h2{font-size:38px;letter-spacing:-.045em;margin-bottom:24px}h3{font-size:28px;letter-spacing:-.035em;line-height:1.18;margin:12px 0}.grid,.feature{display:grid;grid-template-columns:1fr 1fr;gap:26px}.feature{grid-template-columns:1.6fr 1fr;align-items:center;gap:4%}.media{width:100%;display:block}.links{margin-top:20px;display:flex;gap:24px;flex-wrap:wrap;font-size:15px}.shot{width:100%;aspect-ratio:1.78;object-fit:cover;display:block;background:#222;margin-bottom:20px}.grid p{max-width:52ch}.row{border-top:1px solid #393a39;display:grid;grid-template-columns:64px 1fr 24px;align-items:center;padding:22px 0;gap:16px}.row img,.icon{width:60px;height:60px;object-fit:contain;background:#232425;border-radius:12px}.icon{display:grid;place-items:center;font:21px M;color:#ff9469}.row h3{margin:0 0 5px;font-size:22px}.row p{font-size:16px}footer{margin-top:72px;border-top:1px solid #444;padding:34px 0 50px;font-size:15px;flex-wrap:wrap}
+@media(max-width:760px){header{height:70px}nav{gap:16px;font-size:14px}nav a:nth-child(3){display:none}.hero{padding:28px 20px 190px;justify-content:start;min-height:480px}.hero>img{width:100%;height:60%;top:auto;bottom:0}.hero:after{background:linear-gradient(#181919 41%,transparent 75%,#111d)}h1{font-size:clamp(34px,10.9vw,65px);margin:16px 0}.hero p{font-size:17px}.bar{bottom:16px;gap:6px}.bar a{font-size:13px}.controls small{display:none}.grid,.feature{grid-template-columns:1fr;gap:24px}section{padding-top:42px}h2{font-size:32px}.row{grid-template-columns:46px 1fr 14px;gap:12px}.row img,.icon{width:46px;height:46px}.brand{font-size:19px;gap:5px}header{gap:6px}.logo{width:21px}nav{gap:10px}footer{gap:14px}}
+.stage{display:inline-block;vertical-align:middle;margin-left:12px;padding:3px 8px;border:1px solid #ff804b66;border-radius:5px;color:#ffaf89;font:11px/1.45 M,monospace;letter-spacing:0;text-transform:uppercase}#caption{text-align:right}#caption .stage{background:#171717df}@media(max-width:760px){#caption .stage,.row .stage{display:block;width:fit-content;margin:5px 0}#caption .stage{margin-left:auto}.stage{font-size:10px;margin-left:7px}}
+.glass{fill:#fff6f7}.blood{fill:#6d0616}.surface{fill:#96142a}.shine{stroke:#fff;stroke-width:4;stroke-linecap:round;opacity:.45}.ridge{stroke:#000;stroke-opacity:.16;stroke-width:3}.captop{fill:#fff;fill-opacity:.28}
+.tubes{display:grid;grid-template-columns:repeat(8,1fr);align-items:end;position:relative;isolation:isolate;padding:0 3%}
+.tubes:before,.tubes:after{content:'';position:absolute;inset:35% 0 auto;background:#65565a;height:7%;border-radius:4px;z-index:-1}
+.tubes:after{inset:auto 0 6%;background:#d8c8c6;height:10%;box-shadow:0 5px #8d797a}
+.tubes svg{width:84%;display:block;margin:auto}
+#notes>a{display:grid;grid-template-columns:1fr 42%;background:#1d1e1f;align-items:center;gap:6%;padding:4%}
+#notes h3{font-size:clamp(28px,3vw,43px);letter-spacing:-.045em}
+#notes strong{display:block;margin-top:20px;font-size:16px}
+@media(max-width:760px){#notes>a{grid-template-columns:1fr;gap:35px;padding:7%}#notes .tubes{grid-row:1}header nav a:nth-child(4){display:none}header nav a:nth-child(3){display:block}header nav{font-size:13px}}
+@media(max-width:420px){header nav a:last-child{display:none}}</style>
+<header><a class=brand href="/"><i class=logo></i>BYVFX</a><nav><a href="/#research">Research</a><a href="/#notes">Field notes</a><a href="/#work">Tools</a><a href="https://byvfx.com">VFX reel ↗</a><a href="https://github.com/byvfx">GitHub ↗</a></nav></header>
+<style>
+header{border-bottom:1px solid #393a3a}
+.lead{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;padding:70px 0;align-items:center;border-bottom:1px solid #393a3a}
+.lead h1{font-size:clamp(46px,5.2vw,80px);line-height:1.03;letter-spacing:-.055em;margin:22px 0}
+.lead p{font-size:21px;max-width:29em}.lead .by{font:13px M;color:#a2a5a5;margin-top:30px}
+figure{margin:0}.specimen{background:#202122;padding:30px 6% 18px;border-radius:6px}
+.specimen small{color:#bebdbb;display:block;margin-bottom:34px}
+.tubes button{width:100%;height:auto;background:none;padding:0;border:0;border-radius:2px}
+.tubes button svg{transition:transform .16s}.tubes button:hover svg{transform:translateY(-6px)}.tubes button[aria-pressed=true] svg{transform:translateY(-16px)}
+figcaption{min-height:108px;margin-top:22px;font-size:16px;color:#dadbd9}
+figcaption strong{display:block;color:#ff905d;font:17px M;margin-bottom:7px}
+article{max-width:710px;margin:48px auto;font-size:19px;line-height:1.67}
+article p{margin:18px 0;color:#d4d5d4}article h2{font-size:33px;line-height:1.18;margin:48px 0 16px}
+article a{color:#ff9d6b;text-decoration:underline;text-underline-offset:4px}article li{margin:10px 0;color:#d4d5d4}
+code,pre{font: .86em/1.65 M,monospace;color:#f0c79c}pre{padding:20px;background:#202122;color:#ecece7;border-left:2px solid #ff804b;overflow:auto}pre em{font-style:normal;color:#ff905d}pre i{font-style:normal;color:#9fcfc3}
+dl{font-size:16px;display:grid;grid-template-columns:125px auto;gap:0}dt,dd{margin:0;padding:10px 0;border-top:1px solid #383938}dt{font:16px/1.7 M;color:#ffa373}dd{color:#d0d0ce}
+.plot{border:1px solid #414342;padding:24px;margin:28px 0;background:#191a1b}.plot h3{font-size:21px;margin:0 0 6px}.plot p{font-size:15px;margin:5px 0 15px}.plot small{display:block;color:#a9acaa;margin:18px 0 10px}.measure{display:grid;grid-template-columns:138px 1fr 78px;align-items:center;gap:10px;font-size:15px;margin:8px 0}.measure span{background:#323435}.measure i{display:block;height:11px;background:#9cc8be}.measure b{font:14px M;color:#efeeea;text-align:right}.measure .orange{background:#ff864e}.plot hr{border:0;border-top:1px solid #414342;margin:24px 0}
+@media(max-width:860px){.lead{grid-template-columns:1fr;gap:36px;padding:36px 0}.lead h1{max-width:13em}.specimen{max-width:520px;width:100%;margin:auto}article{font-size:17px}article h2{font-size:28px}.plot{padding:14px}.measure{grid-template-columns:98px 1fr 66px;font-size:13px;gap:5px}.measure b{font-size:12px}dl{grid-template-columns:108px auto;font-size:15px}dt{font-size:14px}.lead p{font-size:18px}pre{font-size:13px}figcaption{min-height:120px}}
+@media(prefers-reduced-motion:reduce){.tubes button svg{transition:none}}
+</style><main><div class=lead><div><small class=label>Field notes &nbsp; / &nbsp; 001</small><h1>I spent three days building things in Blood</h1><p>Eight command-line tools, a million points in Houdini, and a few things I learned along the way.</p><p class=by>Brandon Young &nbsp; · &nbsp; 4 min read</p></div><figure class=specimen><small>Blood Panel &nbsp; / &nbsp; Select a tube</small><div class=tubes><button aria-label="strays" title="strays" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 119q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="119" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#8e6bbf"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="docdrift" title="docdrift" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 104q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="104" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#e0a526"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="branchsweep" title="branchsweep" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 134q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="134" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#3f9a5f"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="mutant" title="mutant" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 94q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="94" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#d8483e"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="exrpeek" title="exrpeek" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 124q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="124" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#4b86c9"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="framegaps" title="framegaps" aria-pressed="true"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 110q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="110" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#8b9096"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="blendpeek" title="blendpeek" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 129q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="129" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#d9782d"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button><button aria-label="blendsweep" title="blendsweep" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+<rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
+<path d="M16 114q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="114" rx="16" ry="3" class="surface"/>
+<path d="M20 46v138" class="shine"/>
+<rect x="8" y="6" width="48" height="38" rx="5" fill="#2f9c95"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button></div><figcaption aria-live=polite><strong>framegaps</strong>Finds missing frames in image sequences.</figcaption></figure></div>
+<article>
+<p>I came across <a href="https://github.com/anomalyco/blood">Blood</a>, a new programming language, and wanted to see how far I could get with it.</p>
+<p>I've always found the easiest way to learn a language is to build something I actually want to use. Otherwise I end up writing the same handful of examples and learning very little about what happens when things go wrong.</p>
+<p>I had a few problems lying around.</p>
+<p>Git repositories accumulate junk. Documentation falls behind. Render sequences come back with missing frames. Blender projects end up referencing textures that disappeared three versions ago.</p>
+<p>So I started there. Three days later, I had eight command-line tools and a DLL running inside Houdini.</p>
+<h2>The blood panel</h2>
+<p>The name came pretty naturally. A blood panel runs a series of tests, tells you what looks wrong, and leaves you to decide what to do about it. I wanted these tools to work the same way.</p>
+<p>Four of them deal with Git repositories. The other four come from my background in VFX.</p>
+<dl><dt>strays</dt><dd>Flags tracked files that look out of place, including backups, large renders, and possible secrets.</dd><dt>docdrift</dt><dd>Checks documentation for broken links, missing folders, and command flags that no longer exist.</dd><dt>branchsweep</dt><dd>Lists leftover Git branches, worktrees, and stashes.</dd><dt>mutant</dt><dd>Changes code in a temporary copy to see which mistakes the tests catch.</dd><dt>exrpeek</dt><dd>Inspects OpenEXR files and identifies incomplete renders.</dd><dt>framegaps</dt><dd>Finds missing frames in image sequences.</dd><dt>blendpeek</dt><dd>Looks for missing textures and linked files without launching Blender.</dd><dt>blendsweep</dt><dd>Finds old backups and textures that no Blender scene appears to use.</dd></dl>
+<p>They all print JSON and leave your files alone.</p>
+<h2>Missing frames are a surprisingly good programming exercise</h2>
+<p>Consider a folder containing these renders.</p>
+<pre>beauty.<i>1001</i>.exr
+beauty.<i>1003</i>.exr
+beauty.<i>1007</i>.exr</pre>
+<p>We’re missing frame 1002 and frames 1004 through 1006. But what if the shot was supposed to end at 1040?</p>
+<p>There’s no way to know that from the filenames alone. You need to tell the program what you expected.</p>
+<pre>framegaps <em>--text --range</em> <i>1001-1040</i> renders/shot010</pre>
+<p>Now it can flag the 33 missing frames at the end, too.</p>
+<p>Then there’s versioning.</p>
+<pre>shot_v002.<i>1001</i>.exr
+shot_v002.exr</pre>
+<p>Only the first filename contains a frame number. These are the little problems I enjoy working through. They look trivial until you start <a href="https://github.com/byvfx/blood-panel/blob/main/framegaps/main_tests.blood">writing tests</a> for all the things people actually do with files.</p>
+<h2>The part of Blood I liked most</h2>
+<p>Blood lets a function declare which outside services it needs and which failures it can produce. Here’s a <a href="https://github.com/byvfx/blood-panel/blob/main/upkeep/git.blood">function from the project</a>.</p>
+<pre><em>pub fn</em> top_folder(folder: str) -> str
+    <em>needs</em> { Git }
+    <em>fails</em> { GitFailed }
+{
+    Git.run(folder, [<i>"rev-parse"</i>, <i>"--show-toplevel"</i>])?.trim()
+}</pre>
+<p>I can tell quite a bit about this function before reading its implementation. It needs access to Git. Git can fail. If I introduce an undeclared filesystem dependency, the compiler complains.</p>
+<p>Where this became especially useful was testing. Blood lets you substitute services using <code>provide</code>. I could create an imaginary filesystem for <code>framegaps</code> or give <code>mutant</code> a fake Git implementation with predetermined answers.</p>
+<p>No mocking library required. That was probably my favourite part of working in the language.</p>
+<h2>Windows kept things interesting</h2>
+<p>I was using Blood 0.0.26 on Windows 11. Windows support was still experimental, and I found a few rough edges.</p>
+<ul><li>The default absolute-path check didn’t recognize <code>C:\work</code>.</li><li>In-memory filesystem tests used Unix paths.</li><li>Starting a <code>.cmd</code> or <code>.bat</code> file required going through <code>cmd /c</code>.</li><li>Directory listings could silently omit filenames containing malformed Unicode.</li></ul>
+<p>That last one is a <a href="https://github.com/anomalyco/blood/issues/3469">known issue</a>. It also means a couple of my tools can miss those files.</p>
+<p>One lesson I’m taking away from this is that I’ll always keep a set of filesystem tests running against a real temporary directory on Windows.</p>
+<p>An imaginary filesystem can be a little too well behaved.</p>
+<h2>Naturally, I wanted to put it inside Houdini</h2>
+<p>I got curious about how Blood would perform doing the kind of numerical work I encounter in VFX. I wrote a noise function that displaces points, compiled it into a DLL, and called it from a Houdini Python SOP.</p>
+<p>Then I implemented the same algorithm in Rust and VEX. All three produced bit-for-bit identical point positions.</p>
+<p>Here’s what I measured with one million points, three octaves of noise, and a 32-thread machine.</p><div class=plot><h3>Function timings</h3><p>Time spent in the noise function, excluding Houdini data transfers. Shorter is faster.</p><small>One core</small><div class=measure>Blood<span><i class="orange" style="width:94.36619718309859%"></i></span><b>134 ms</b></div><div class=measure>Rust<span><i class="" style="width:100%"></i></span><b>142 ms</b></div><small>All cores</small><div class=measure>Blood<span><i class="orange" style="width:7.042253521126761%"></i></span><b>10 ms</b></div><div class=measure>Rust<span><i class="" style="width:10.56338028169014%"></i></span><b>15 ms</b></div></div>
+<p>My Rust implementation starts new threads on each call. Blood reuses its threads. I wouldn’t read too much into that five-millisecond difference.</p>
+<div class=plot><h3>Whole Houdini nodes</h3><p>Includes the time to move points into and out of the Blood DLL.</p><small>All cores</small><div class=measure>Custom VEX<span><i class="" style="width:100%"></i></span><b>125 ms</b></div><div class=measure>Blood<span><i class="orange" style="width:16.8%"></i></span><b>21 ms</b></div><div class=measure>Native VEX<span><i class="" style="width:7.199999999999999%"></i></span><b>9 ms</b></div><p>Houdini’s native <code>noise()</code> uses a different algorithm.</p><hr><small>One core · Custom VEX only</small><strong>2,018 ms</strong></div>
+<p>About half the time spent in my Blood node goes into getting point data out of Houdini and back in.</p>
+<p>This is one experiment on one computer. The interesting result for me was that I could write a function in a language this young, load it into Houdini, and get performance in the same neighborhood as my Rust implementation.</p>
+<p>Would I replace Houdini’s native noise function with it? Probably not.</p>
+<p>Would I try it for something Houdini doesn’t already provide? Absolutely.</p>
+<a href="https://github.com/byvfx/blood-panel/blob/main/tools/houdini/compare_in_houdini.py">View the benchmark implementation ↗</a>
+<h2>Would I use Blood again?</h2>
+<p>For small, independent tools, yes.</p>
+<p>The compiler diagnostics were good. I enjoyed writing tests. Explicit dependencies and failures made it easier to reason about what the programs were doing.</p>
+<p>There are still breaking changes, an experimental Windows implementation, and a relatively small ecosystem. I’m comfortable using it for things I can afford to rebuild. I’ll give it some more time before putting it into anything that other people depend on every day.</p>
+<p>In the meantime, I have eight utilities I wanted anyway.</p><p>That’s a pretty good outcome for three days of curiosity.</p>
+<h2>Project links</h2><div class=links><a href="https://github.com/byvfx/blood-panel">Source code ↗</a><a href="https://byvfx.github.io/blood-panel/">Documentation ↗</a><a href="https://github.com/byvfx/blood-panel/releases/latest">Releases ↗</a><a href="https://github.com/anomalyco/blood">Blood language ↗</a></div>
+</article></main><footer><a href="/#notes">← Field notes</a><small>BYVFX / 001</small></footer>
+<script>
+const tubes=document.querySelectorAll('.tubes button'),desc=["Flags tracked files that look out of place, including backups, large renders, and possible secrets.","Checks documentation for broken links, missing folders, and command flags that no longer exist.","Lists leftover Git branches, worktrees, and stashes.","Changes code in a temporary copy to see which mistakes the tests catch.","Inspects OpenEXR files and identifies incomplete renders.","Finds missing frames in image sequences.","Looks for missing textures and linked files without launching Blender.","Finds old backups and textures that no Blender scene appears to use."];
+tubes.forEach((btn,i)=>btn.onclick=()=>{
+ tubes.forEach(b=>b.setAttribute('aria-pressed',String(btn===b)));
+ const name=document.createElement('strong');name.textContent=btn.title;
+ document.querySelector('figcaption').replaceChildren(name,desc[i]);
+});
+</script></html>
