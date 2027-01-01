@@ -1,190 +1,25 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brandon Young | Software and pipeline engineering</title>
-<meta name="description" content="AI and pipeline engineer. Image viewers, scene assembly, command-line utilities, and automated pipelines that run unattended.">
-<meta property="og:title" content="Brandon Young | Software and pipeline engineering">
-<meta property="og:description" content="Image viewers, scene assembly, command-line utilities, and automated pipelines that run unattended.">
-<meta property="og:url" content="https://byvfx.github.io/">
-<meta name="twitter:card" content="summary">
-<meta name="color-scheme" content="dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161616'/%3E%3Crect x='6.5' y='6.5' width='19' height='19' fill='none' stroke='%23e3b45f' stroke-width='3' stroke-dasharray='5 3'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="fonts/plex.css">
-<link rel="stylesheet" href="site.css">
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><meta name="description" content="Brandon Young’s open-source VFX tools and experiments in graphics, physics, and machine learning."><title>Brandon Young — BYVFX</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration-color:#666;text-underline-offset:3px}
-a:hover{color:var(--amber);text-decoration-color:var(--amber)}
-h1,h2,h3,p,ul,ol{margin:0;padding:0} ul,ol{list-style:none}
-.mono{font-family:var(--mono);font-size:13px;letter-spacing:.01em}
-.muted{color:var(--muted)}
-.window{position:relative;margin-top:var(--s3);border:1px dashed #5a5a5a;padding:var(--s6) var(--s6)}
-.coord{position:absolute;font:400 12px/1 var(--mono);color:var(--amber);background:var(--bg);padding:0 var(--s2)}
-.coord.size{right:var(--s3);top:-7px}.coord.origin{left:var(--s3);bottom:-6px}
-.kicker{font:400 13px/1.5 var(--mono);color:var(--muted);margin-bottom:var(--s4)}
-h1{font-size:64px;line-height:1.05;font-weight:500;letter-spacing:-.02em}
-.lede{margin-top:var(--s4);max-width:52ch;font-size:20px;line-height:1.5;color:#cfcfcf}
-.actions{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s5);font-weight:500}
-section{margin-top:var(--s6)}
-.section-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s3);padding-bottom:var(--s3);border-bottom:1px solid var(--line);margin-bottom:var(--s4)}
-.section-head h2{font-size:22px;line-height:1.3;font-weight:500;letter-spacing:-.01em}
-.tags{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2)}
-.tags li{font:400 12px/1 var(--mono);color:#cfcfcf;border:1px solid var(--line);padding:var(--s1) var(--s2)}
-.meta{display:flex;flex-wrap:wrap;gap:var(--s1) var(--s2);font:400 12px/1.5 var(--mono);color:var(--muted)}
-.meta a{overflow-wrap:anywhere}
-.meta .sep{color:#5c5c5c}.meta .rel{color:var(--text)}.meta .none{color:var(--muted)}
-.desc{color:#cfcfcf}
-.featured{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s5);border:1px solid var(--line);background:var(--surface);padding:var(--s5)}
-.featured .label{font:400 12px/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
-.featured h3{font-size:40px;line-height:1.1;font-weight:500;letter-spacing:-.02em;margin-top:var(--s3)}
-.featured h3 a{text-decoration:none}
-.featured .desc{margin-top:var(--s3);font-size:18px;line-height:1.55}
-.featured .tags{margin-top:var(--s4)}
-.featured .meta{margin-top:var(--s3)}
-.featured .cta{display:inline-block;margin-top:var(--s4);font-weight:500}
-.viz{display:flex;flex-direction:column;gap:var(--s3);min-width:0}
-.tl{border:1px solid var(--line);background:var(--bg);padding:var(--s3)}
-.tl-head{display:flex;justify-content:space-between;gap:var(--s2);font:400 12px/1.4 var(--mono);color:var(--muted);margin-bottom:var(--s2)}
-.tl canvas{display:block;width:100%;height:72px;max-width:100%}
-.tl-ticks{display:flex;justify-content:space-between;gap:var(--s2);font:400 12px/1 var(--mono);color:var(--muted);margin-top:var(--s2)}
-.stages{display:flex;flex-wrap:wrap;gap:var(--s1);counter-reset:st}
-.stages li{counter-increment:st;font:400 12px/1 var(--mono);color:#cfcfcf;border:1px solid var(--line);padding:var(--s2)}
-.stages li::before{content:counter(st,decimal-leading-zero) " ";color:var(--muted)}
-.stages li.human{border-color:#8a8a8a;color:var(--text)}
-.viz .note{font:400 12px/1.5 var(--mono);color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s4)}
-.proj{border:1px solid var(--line);padding:var(--s4);display:flex;flex-direction:column;gap:var(--s3);min-width:0}
-.proj h3{font-size:20px;line-height:1.3;font-weight:500}
-.proj h3 a{text-decoration:none}
-.proj .meta{margin-top:auto;padding-top:var(--s2)}
-.rows{border-bottom:1px solid var(--line)}
-.rows > li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr) minmax(0,3fr);gap:var(--s2) var(--s5);align-items:start;padding:var(--s4) 0;border-top:1px solid var(--line)}
-.rows h3{font-size:17px;font-weight:500;line-height:1.4;margin-bottom:var(--s2)}
-.rows .meta{justify-content:flex-end;text-align:right}
-.groups{display:grid;gap:var(--s5)}
-.group-label{font:400 12px/1 var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:var(--s3)}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--s3) var(--s5)}
-.statement{font-size:24px;line-height:1.45;max-width:30ch}
-.links{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin-top:var(--s4);font-weight:500}
-footer.site-wrap{margin-top:var(--s6);padding-top:var(--s3);padding-bottom:var(--s5);color:var(--muted);border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:var(--s3)}
-@media (max-width:860px){
- section{margin-top:var(--s5)}
- .window{padding:var(--s5) var(--s3)}
- h1{font-size:40px}
- .lede{font-size:18px}
- .actions{margin-top:var(--s4)}
- .featured{grid-template-columns:minmax(0,1fr);padding:var(--s4);gap:var(--s4)}
- .featured h3{font-size:32px}
- .grid{grid-template-columns:minmax(0,1fr)}
- .rows > li,.about{grid-template-columns:minmax(0,1fr)}
- .rows .meta{justify-content:flex-start;text-align:left}
- .statement{font-size:20px}
- .section-head h2{font-size:20px}
- .tl-head{flex-wrap:wrap}
-}
+@font-face{font-family:P;src:url(fonts/8b1c6741c8.woff2)}@font-face{font-family:P;font-weight:600;src:url(fonts/IBMPlexSans-SemiBold.woff2)}@font-face{font-family:M;src:url(fonts/cf8d2b0e86.woff2)}
+*{box-sizing:border-box}body{margin:0;background:#131414;color:#faf9f5;font:17px/1.48 P,Arial}a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ff824b}header,nav,.bar,footer,.controls,.brand{display:flex;align-items:center;justify-content:space-between;gap:24px}header,main,footer{width:min(89%,1280px);margin:auto}header{height:84px;font-size:15px}.brand{font:bold 23px P;letter-spacing:-1px;gap:11px}.logo{width:28px;height:22px;background:repeating-linear-gradient(112deg,#ff753f 0 6px,transparent 6px 10px);transform:skew(-1deg);clip-path:polygon(29% 0,100% 0,71% 100%,0 100%)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#212221;min-height:490px;display:flex;flex-direction:column;justify-content:center;padding:5% 4% 10%}.hero>img,.hero:after{position:absolute;right:0;top:0;width:72%;height:100%;object-fit:cover;z-index:-2}.hero:after{content:'';width:100%;z-index:-1;background:linear-gradient(90deg,#181919 0%,#181919f5 26%,transparent 76%),linear-gradient(transparent 55%,#111c)}
+small,.label,button{font:12px/1.5 M,monospace;text-transform:uppercase;letter-spacing:1px}.label,b{color:#ff804b}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6vw,94px);line-height:1.05;letter-spacing:-.065em;margin:22px 0}p{color:#c0c2bf}.hero p{max-width:430px;font-size:20px;color:#dededb}.bar{position:absolute;bottom:30px;left:4%;right:4%}.controls{gap:10px}button{cursor:pointer;border:1px solid #ffffff66;border-radius:50%;background:#15151588;color:white;width:44px;height:44px;font-size:21px}.controls small{margin-right:14px}section{padding-top:65px}h2{font-size:38px;letter-spacing:-.045em;margin-bottom:24px}h3{font-size:28px;letter-spacing:-.035em;line-height:1.18;margin:12px 0}.grid,.feature{display:grid;grid-template-columns:1fr 1fr;gap:26px}.feature{grid-template-columns:1.6fr 1fr;align-items:center;gap:4%}.media{width:100%;display:block}.links{margin-top:20px;display:flex;gap:24px;flex-wrap:wrap;font-size:15px}.shot{width:100%;aspect-ratio:1.78;object-fit:cover;display:block;background:#222;margin-bottom:20px}.grid p{max-width:52ch}.row{border-top:1px solid #393a39;display:grid;grid-template-columns:64px 1fr 24px;align-items:center;padding:22px 0;gap:16px}.row img,.icon{width:60px;height:60px;object-fit:contain;background:#232425;border-radius:12px}.icon{display:grid;place-items:center;font:21px M;color:#ff9469}.row h3{margin:0 0 5px;font-size:22px}.row p{font-size:16px}footer{margin-top:72px;border-top:1px solid #444;padding:34px 0 50px;font-size:15px;flex-wrap:wrap}
+@media(max-width:760px){header{height:70px}nav{gap:16px;font-size:14px}nav a:nth-child(3){display:none}.hero{padding:28px 20px 190px;justify-content:start;min-height:480px}.hero>img{width:100%;height:60%;top:auto;bottom:0}.hero:after{background:linear-gradient(#181919 41%,transparent 75%,#111d)}h1{font-size:clamp(34px,10.9vw,65px);margin:16px 0}.hero p{font-size:17px}.bar{bottom:16px;gap:6px}.bar a{font-size:13px}.controls small{display:none}.grid,.feature{grid-template-columns:1fr;gap:24px}section{padding-top:42px}h2{font-size:32px}.row{grid-template-columns:46px 1fr 14px;gap:12px}.row img,.icon{width:46px;height:46px}.brand{font-size:19px;gap:5px}header{gap:6px}.logo{width:21px}nav{gap:10px}footer{gap:14px}}
 </style>
-</head>
-<body>
-<header class="site-wrap sitenav">
-  <a class="brand" href="/">Brandon Young</a>
-  <nav aria-label="Primary">
-    <a href="/#work" aria-current="page">Work</a><span class="dot" aria-hidden="true">·</span>
-    <a href="/#about">About</a><span class="dot" aria-hidden="true">·</span>
-    <a href="https://github.com/byvfx">GitHub</a>
-    <a class="vfx" href="https://byvfx.com" title="VFX work at byvfx.com">VFX ↗</a>
-  </nav>
-</header>
-<main class="site-wrap">
-  <div class="window">
-    <span class="coord size" aria-hidden="true">1920,1080</span>
-    <p class="kicker">AI and pipeline engineer — agents, evals, and media pipelines in Python and Rust.</p>
-    <h1>Brandon Young</h1>
-    <p class="lede">Image viewers, scene assembly, command-line utilities, and automated pipelines that run unattended.</p>
-    <p class="actions"><a href="#work">See the work</a><a href="https://github.com/byvfx">GitHub</a><a href="mailto:brandon@byvfx.com">Email</a><a href="https://www.linkedin.com/in/brandoncyoung">LinkedIn</a></p>
-    <span class="coord origin" aria-hidden="true">0,0</span>
-  </div>
-
-  <section id="work" aria-labelledby="work-h">
-    <div class="section-head"><h2 id="work-h">Featured case study</h2><span class="mono muted">byvfx.github.io/clippa</span></div>
-    <article class="featured">
-      <div>
-        <p class="label">Case study · media automation · 2026</p>
-        <h3><a href="/clippa/">Clippa</a></h3>
-        <p class="desc">A pipeline that turns long livestreams into captioned, scheduled YouTube videos and Shorts. It runs unattended: strong cuts can approve themselves after two hours, and low scorers wait for a person.</p>
-        <ul class="tags"><li>Python</li><li>ffmpeg</li><li>WhisperX</li><li>Docker</li><li>Modal</li></ul>
-        <p class="meta"><a href="https://github.com/byvfx/clipper">github.com/byvfx/clipper</a><span class="sep">·</span><span class="rel">v0.3.0</span><span class="sep">·</span><span>MIT</span></p>
-        <a class="cta" href="/clippa/">Read the case study →</a>
-      </div>
-      <div class="viz" aria-hidden="true">
-        <div class="tl">
-          <div class="tl-head"><span>One stream, 8 h of video</span><span>heat · picks</span></div>
-          <canvas id="tl"></canvas>
-          <div class="tl-ticks"><span>00:00:00</span><span>04:00:00</span><span>08:00:00</span></div>
-        </div>
-        <ol class="stages"><li>record</li><li>transcribe</li><li>signals</li><li>score</li><li>segments</li><li>cut</li><li>meta</li><li>thumbs</li><li>shorts</li><li>faces</li><li class="human">review</li><li>schedule</li><li>upload</li></ol>
-        <p class="note">Thirteen stages, each one command.</p>
-      </div>
-    </article>
-  </section>
-
-  <section aria-labelledby="sel-h">
-    <div class="section-head"><h2 id="sel-h">Selected projects</h2><span class="mono muted">github.com/byvfx</span></div>
-    <div class="grid"><article class="proj"><h3><a class="title" href="https://github.com/byvfx/bif">BIF</a></h3><p class="desc">A USD orchestration tool for VFX. Open a stage, pick a working layer, scatter and instance geometry, override materials, and render. Every edit authors clean USD opinions.</p><ul class="tags"><li>Rust</li><li>USD</li><li>Vulkan</li></ul><p class="meta"><a href="https://github.com/byvfx/bif">github.com/byvfx/bif</a><span class="sep">·</span><span class="rel">v0.16.9</span><span class="sep">·</span><span>MIT</span></p></article><article class="proj"><h3><a class="title" href="https://github.com/byvfx/go-notion-md-sync">notion-md-sync</a></h3><p class="desc">Syncs a folder of Markdown files with a tree of Notion pages in either direction. Only the blocks you changed are touched, so block IDs, comments and links survive.</p><ul class="tags"><li>Go</li><li>Notion API</li></ul><p class="meta"><a href="https://github.com/byvfx/go-notion-md-sync">github.com/byvfx/go-notion-md-sync</a><span class="sep">·</span><span class="rel">v0.17.0</span><span class="sep">·</span><span>MIT</span></p></article><article class="proj"><h3><a class="title" href="https://github.com/byvfx/floki">Floki</a></h3><p class="desc">A GPU-accelerated viewer for multi-layer OpenEXR files. Inspect passes and channels, read floating-point histograms, stack renders to pixel-diff them, and play image sequences in real time.</p><ul class="tags"><li>Rust</li><li>wgpu</li><li>egui</li><li>OpenEXR</li><li>OCIO</li></ul><p class="meta"><a href="https://github.com/byvfx/floki">github.com/byvfx/floki</a><span class="sep">·</span><span class="rel">v1.13.3</span><span class="sep">·</span><span>MIT</span></p></article><article class="proj"><h3><a class="title" href="https://github.com/byvfx/comfyless">Comfyless</a></h3><p class="desc">Adds a Local / Cloud switch next to ComfyUI&#x27;s Run button. Workflows run on cloud GPUs in your own Modal account, with no server to manage.</p><ul class="tags"><li>Python</li><li>ComfyUI</li><li>Modal</li></ul><p class="meta"><a href="https://github.com/byvfx/comfyless">github.com/byvfx/comfyless</a><span class="sep">·</span><span class="none">no release</span><span class="sep">·</span><span>GPL-3.0</span></p></article></div>
-  </section>
-
-  <section aria-labelledby="more-h">
-    <div class="section-head"><h2 id="more-h">More tools</h2></div>
-    <div class="groups">
-      <div><p class="group-label">Pipeline tools</p><ul class="rows"><li><div><h3><a href="https://github.com/byvfx/hou-camDb">CamDB for Houdini</a></h3><ul class="tags"><li>Python</li><li>Houdini</li></ul></div><p class="desc">Browse real-world cameras and sensor modes, then create a matching Houdini camera in one click.</p><p class="meta"><a href="https://github.com/byvfx/hou-camDb">github.com/byvfx/hou-camDb</a><span class="sep">·</span><span class="none">no release</span><span class="sep">·</span><span>MIT</span></p></li><li><div><h3><a href="https://github.com/byvfx/dir-pipeline">DirPipe</a></h3><ul class="tags"><li>Go</li><li>CLI</li></ul></div><p class="desc">A command-line tool that creates standardized directory structures for VFX and animation assets and shots.</p><p class="meta"><a href="https://github.com/byvfx/dir-pipeline">github.com/byvfx/dir-pipeline</a><span class="sep">·</span><span class="rel">v0.1.0</span></p></li></ul></div>
-      <div><p class="group-label">Graphics studies</p><ul class="rows"><li><div><h3><a href="https://github.com/byvfx/go-raytracing">Go Raytracer</a></h3><ul class="tags"><li>Go</li><li>Ebiten</li></ul></div><p class="desc">A study built from the Ray Tracing in One Weekend series, extended with parallel bucket rendering and HDRI lighting.</p><p class="meta"><a href="https://github.com/byvfx/go-raytracing">github.com/byvfx/go-raytracing</a><span class="sep">·</span><span class="none">no release</span></p></li><li><div><h3><a href="https://github.com/byvfx/sdf-maker">SDF Maker</a></h3><ul class="tags"><li>Rust</li><li>CLI + GUI</li></ul></div><p class="desc">Converts grayscale images into 2D signed distance fields for game engines, with brute-force and jump-flooding algorithms.</p><p class="meta"><a href="https://github.com/byvfx/sdf-maker">github.com/byvfx/sdf-maker</a><span class="sep">·</span><span class="none">no release</span></p></li></ul></div>
-    </div>
-  </section>
-
-  <section id="about" class="about" aria-labelledby="about-h">
-    <h2 id="about-h" class="mono muted" style="font-weight:400;font-size:13px">About</h2>
-    <div>
-      <p class="statement">My focus is on tools that are simple to deploy, clear about their failures, and reliable in daily use.</p>
-      <p class="links"><a href="mailto:brandon@byvfx.com">brandon@byvfx.com</a><a href="https://github.com/byvfx">GitHub</a><a href="https://www.linkedin.com/in/brandoncyoung">LinkedIn</a><a href="https://byvfx.com">VFX work at byvfx.com ↗</a></p>
-    </div>
-  </section>
-</main>
-<footer class="site-wrap mono"><span>Brandon Young</span><span>byvfx.github.io</span></footer>
+<header><a class=brand href="#"><i class=logo></i>BYVFX</a><nav><a href="#research">Research</a><a href="#work">Tools</a><a href="https://byvfx.com">VFX reel ↗</a><a href="https://github.com/byvfx">GitHub ↗</a></nav></header>
+<main><div class=hero id=about><img id=art alt=""><small class=label>VFX artist &nbsp; / &nbsp; Software developer</small><h1>Brandon Young<b>.</b></h1><p>I build tools for VFX and experiment with computer graphics, physics, and machine learning. Everything I can share is open source.</p>
+<div class=bar><div class=controls><small id=count></small><button aria-label="Previous project">←</button><button aria-label="Next project">→</button></div><a id=caption aria-live=polite></a></div></div>
+<section id=research><h2>Research</h2><div class=feature><div><img class=media id=wall alt="A simulated wall breaking beside the model readout"><div class=links><button style="border-radius:3px;width:auto;height:auto;padding:5px 12px" id=pause>Pause</button><small style="align-self:center">JEPA-RBD &nbsp; / &nbsp; Fracture test</small></div></div>
+<div><small class=label>Machine learning × Physics</small><h3>Can a model tell when a wall breaks?</h3><p>I used my rigid-body solver, RODEO, to test whether a model could pick up on broken bonds by learning to predict what happens next. The first run fell short of my benchmark. Magenta shows where the model got it wrong.</p><div class=links><a href="https://github.com/byvfx/jepa-rbd">Read the experiment ↗</a><a href="https://github.com/byvfx/rodeo">Explore RODEO ↗</a></div></div></div></section>
+<section id=work><h2>Tools for artists</h2><div class=grid>
+<a href="https://byvfx.github.io/floki/"><img class=shot id=floki alt="An EXR sequence open in Floki"><small class=label>Rust / OpenEXR</small><h3>Floki ↗</h3><p>Scrub through a sequence, isolate a pass, and compare two renders pixel by pixel.</p></a>
+<a href="https://byvfx.github.io/bif/"><img class=shot id=bif alt="Animal Logic’s ALab scene in BIF"><small class=label>Rust / OpenUSD</small><h3>BIF ↗</h3><p>Assemble a scene from USD layers, scatter geometry, and render it with a built-in path tracer.</p></a></div></section>
+<section><h2>More from the workshop</h2>
+<a class=row href="https://github.com/byvfx/blood-panel"><span class=icon>BP</span><div><h3>Blood Panel</h3><p>I tried the new Blood language by writing eight tools to check Git repos, image sequences, and Blender scenes.</p></div>↗</a><a class=row href="https://github.com/byvfx/bjorn"><img alt="" src="images/portfolio/bjorn.svg"><div><h3>Bjorn</h3><p>AI agents for VFX pipelines, with a checkpoint before each change and a human approving each publish.</p></div>↗</a><a class=row href="https://github.com/byvfx/comfyless"><img alt="" src="images/portfolio/comfyless.png"><div><h3>Comfyless</h3><p>Run a ComfyUI graph on a cloud GPU from your own workstation.</p></div>↗</a><a class=row href="https://byvfx.github.io/clippa/"><span class=icon>CL</span><div><h3>Clippa</h3><p>A case study in finding, cutting, and reviewing highlights from long livestreams.</p></div>↗</a><a class=row href="https://github.com/byvfx/go-notion-md-sync"><span class=icon>MD</span><div><h3>Notion Markdown Sync</h3><p>Keep local Markdown files and Notion pages in sync while preserving comments on unchanged blocks.</p></div>↗</a></section></main>
+<footer><strong>Brandon Young</strong><nav><a href="https://byvfx.com">VFX work ↗</a><a href="mailto:brandon@byvfx.com">Email ↗</a><a href="https://github.com/byvfx">GitHub ↗</a></nav></footer>
 <script>
-(function(){
-  const c=document.getElementById('tl');
-  if(!c) return;
-  let seed=7;
-  const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-  const N=240,heat=[];
-  for(let i=0;i<N;i++) heat.push(.18+.22*rnd());
-  [[18,.9],[52,.7],[88,1],[121,.65],[150,.85],[176,.75],[205,.95],[228,.6]].forEach(([a,h])=>{
-    for(let i=-6;i<=6;i++){const k=a+i;if(k>=0&&k<N) heat[k]=Math.max(heat[k],h*Math.exp(-(i*i)/8))}
-  });
-  const picks=[18,52,88,150,205,121,176];
-  function draw(){
-    const r=devicePixelRatio||1,w=c.clientWidth,h=c.clientHeight;
-    if(!w||!h) return;
-    c.width=w*r;c.height=h*r;
-    const g=c.getContext('2d');
-    g.setTransform(r,0,0,r,0,0);
-    const bw=w/N;
-    for(let i=0;i<N;i++){
-      const bh=heat[i]*(h-8);
-      g.fillStyle='#8c8c8c';
-      g.globalAlpha=.3+.6*heat[i];
-      g.fillRect(i*bw,h-bh,Math.max(1,bw-.6),bh);
-    }
-    g.globalAlpha=1;
-    g.fillStyle='#E0A040';
-    picks.forEach(p=>g.fillRect((p-2)/N*w,0,Math.max(3,4*bw),h));
-  }
-  draw();
-  addEventListener('resize', draw);
-})();
-</script>
-</body>
-</html>
+const el=id=>document.getElementById(id),pics=['images/portfolio/bif.webp','images/portfolio/floki.webp','images/portfolio/rodeo.webp'],names=['BIF · ALab by Animal Logic','Floki · EXR viewer','RODEO · Benchmarks'],repos=['bif','floki','rodeo'];let index=0;
+function show(i){index=(i+3)%3;el('art').src=pics[index];el('caption').textContent=names[index]+' ↗';el('caption').href='https://github.com/byvfx/'+repos[index];el('count').textContent='0'+(index+1)+' / 03'}
+document.querySelectorAll('.controls button').forEach((b,i)=>b.onclick=()=>show(index+(i?1:-1)));show(0);el('floki').src=pics[1];el('bif').src=pics[0];
+let paused=matchMedia('(prefers-reduced-motion: reduce)').matches;function play(){el('wall').src=paused?'images/portfolio/still.webp':'images/portfolio/fracture.webp';el('pause').textContent=paused?'Play':'Pause'}el('pause').onclick=()=>{paused=!paused;play()};play()
+</script></html>
