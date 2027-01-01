@@ -36,7 +36,7 @@ dl{font-size:16px;display:grid;grid-template-columns:125px auto;gap:0}dt,dd{marg
 .plot{border:1px solid #414342;padding:24px;margin:28px 0;background:#191a1b}.plot h3{font-size:21px;margin:0 0 6px}.plot p{font-size:15px;margin:5px 0 15px}.plot small{display:block;color:#a9acaa;margin:18px 0 10px}.measure{display:grid;grid-template-columns:138px 1fr 78px;align-items:center;gap:10px;font-size:15px;margin:8px 0}.measure span{background:#323435}.measure i{display:block;height:11px;background:#9cc8be}.measure b{font:14px M;color:#efeeea;text-align:right}.measure .orange{background:#ff864e}.plot hr{border:0;border-top:1px solid #414342;margin:24px 0}
 @media(max-width:860px){.lead{grid-template-columns:1fr;gap:36px;padding:36px 0}.lead h1{max-width:13em}.specimen{max-width:520px;width:100%;margin:auto}article{font-size:17px}article h2{font-size:28px}.plot{padding:14px}.measure{grid-template-columns:98px 1fr 66px;font-size:13px;gap:5px}.measure b{font-size:12px}dl{grid-template-columns:108px auto;font-size:15px}dt{font-size:14px}.lead p{font-size:18px}pre{font-size:13px}figcaption{min-height:120px}}
 @media(prefers-reduced-motion:reduce){.tubes button svg{transition:none}}
-</style><main><div class=lead><div><small class=label>Field notes &nbsp; / &nbsp; 001</small><h1>Blood in the Pipeline</h1><p>Eight command-line tools, a million points in Houdini, and a few things I learned along the way.</p><p class=by>Brandon Young &nbsp; · &nbsp; 4 min read</p></div><figure class=specimen><small>Blood Panel &nbsp; / &nbsp; Select a tube</small><div class=tubes><button aria-label="strays" title="strays" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
+</style><main><div class=lead><div><small class=label>Field notes &nbsp; / &nbsp; 001</small><h1>Blood in the Pipeline</h1><p>A few CLI tools for Git and VFX, and a little experiment with a Python SOP in Houdini.</p><p class=by>Brandon Young &nbsp; · &nbsp; 3 min read</p></div><figure class=specimen><small>Blood Panel &nbsp; / &nbsp; Select a tube</small><div class=tubes><button aria-label="strays" title="strays" aria-pressed="false"><svg viewBox="0 0 64 214" aria-hidden="true">
 <rect x="13" y="38" width="38" height="168" rx="19" class="glass"/><rect x="13" y="38" width="38" height="30" class="glass"/>
 <path d="M16 119q16 5 32 0V187a16 16 0 0 1-32 0Z" class="blood"/><ellipse cx="32" cy="119" rx="16" ry="3" class="surface"/>
 <path d="M20 46v138" class="shine"/>
@@ -70,62 +70,52 @@ dl{font-size:16px;display:grid;grid-template-columns:125px auto;gap:0}dt,dd{marg
 <path d="M20 46v138" class="shine"/>
 <rect x="8" y="6" width="48" height="38" rx="5" fill="#2f9c95"/><path d="M16 10v30M24 10v30M32 10v30M40 10v30M48 10v30" class="ridge"/><rect x="8" y="6" width="48" height="8" rx="4" class="captop"/></svg></button></div><figcaption aria-live=polite><strong>framegaps</strong>Finds missing frames in image sequences.</figcaption></figure></div>
 <article>
-<p>I came across <a href="https://github.com/anomalyco/blood">Blood</a>, a new programming language, and wanted to see how far I could get with it.</p>
-<p>I've always found the easiest way to learn a language is to build something I actually want to use. Otherwise I end up writing the same handful of examples and learning very little about what happens when things go wrong.</p>
-<p>I had a few problems lying around.</p>
-<p>Git repositories accumulate junk. Documentation falls behind. Render sequences come back with missing frames. Blender projects end up referencing textures that disappeared three versions ago.</p>
-<p>So I started there. Three days later, I had eight command-line tools and a DLL running inside Houdini.</p>
-<h2>The blood panel</h2>
-<p>The name came pretty naturally. A blood panel runs a series of tests, tells you what looks wrong, and leaves you to decide what to do about it. I wanted these tools to work the same way.</p>
-<p>Four of them deal with Git repositories. The other four come from my background in VFX.</p>
+<p>Over the break I spent a few days playing around with <a href="https://github.com/anomalyco/blood">Blood</a>, a programming language from the team behind OpenCode. I was curious what it would be like to use it for some of the things I normally do in Python.</p>
+<p>For example, if I have a folder of EXRs, I’d like to know if I’m missing any frames. If I have a Blender scene, I’d like to see what it’s referencing without having to open Blender.</p>
+<p>I ended up putting together eight little command-line tools. Four are for Git and the other four are for VFX. I called it <a href="https://byvfx.github.io/blood-panel/">Blood Panel</a>. You can click on the test tubes in the docs to see the output from each one.</p>
+<h2>What’s in there</h2>
 <dl><dt>strays</dt><dd>Flags tracked files that look out of place, including backups, large renders, and possible secrets.</dd><dt>docdrift</dt><dd>Checks documentation for broken links, missing folders, and command flags that no longer exist.</dd><dt>branchsweep</dt><dd>Lists leftover Git branches, worktrees, and stashes.</dd><dt>mutant</dt><dd>Changes code in a temporary copy to see which mistakes the tests catch.</dd><dt>exrpeek</dt><dd>Inspects OpenEXR files and identifies incomplete renders.</dd><dt>framegaps</dt><dd>Finds missing frames in image sequences.</dd><dt>blendpeek</dt><dd>Looks for missing textures and linked files without launching Blender.</dd><dt>blendsweep</dt><dd>Finds old backups and textures that no Blender scene appears to use.</dd></dl>
-<p>They all print JSON and leave your files alone.</p>
-<h2>Missing frames are a surprisingly good programming exercise</h2>
-<p>Consider a folder containing these renders.</p>
+<p>They’re mostly examples if you’re interested in trying Blood. They all return JSON and leave the files you point them at alone.</p>
+<h2>Checking a render</h2>
+<p>Say I’ve kicked off a render and these are the only files in the folder.</p>
 <pre>beauty.<i>1001</i>.exr
 beauty.<i>1003</i>.exr
 beauty.<i>1007</i>.exr</pre>
-<p>We’re missing frame 1002 and frames 1004 through 1006. But what if the shot was supposed to end at 1040?</p>
-<p>There’s no way to know that from the filenames alone. You need to tell the program what you expected.</p>
+<p>I know I’m missing 1002 and 1004 through 1006. What I can’t tell from looking at that folder is whether 1007 was supposed to be the last frame.</p>
+<p>If the shot goes to 1040, I can pass the range to <code>framegaps</code>.</p>
 <pre>framegaps <em>--text --range</em> <i>1001-1040</i> renders/shot010</pre>
-<p>Now it can flag the 33 missing frames at the end, too.</p>
-<p>Then there’s versioning.</p>
+<p>That catches the other 33 missing frames at the end. The other thing I wanted to check was how it handled version numbers.</p>
 <pre>shot_v002.<i>1001</i>.exr
 shot_v002.exr</pre>
-<p>Only the first filename contains a frame number. These are the little problems I enjoy working through. They look trivial until you start <a href="https://github.com/byvfx/blood-panel/blob/main/framegaps/main_tests.blood">writing tests</a> for all the things people actually do with files.</p>
-<h2>The part of Blood I liked most</h2>
-<p>Blood lets a function declare which outside services it needs and which failures it can produce. Here’s a <a href="https://github.com/byvfx/blood-panel/blob/main/upkeep/git.blood">function from the project</a>.</p>
+<p>I want 1001 from the first file. I don’t want the second file showing up as frame 2. If you’re curious what else I checked, here are the <a href="https://github.com/byvfx/blood-panel/blob/main/framegaps/main_tests.blood">tests for framegaps</a>.</p>
+<h2>Testing without a render folder</h2>
+<p>One thing I really liked about Blood was how easy it was to test this stuff. I could set up a whole folder of filenames in memory. I did something similar with Git.</p>
+<p>Here’s <a href="https://github.com/byvfx/blood-panel/blob/main/upkeep/git.blood">the function</a> that finds the root of a repo.</p>
 <pre><em>pub fn</em> top_folder(folder: str) -> str
     <em>needs</em> { Git }
     <em>fails</em> { GitFailed }
 {
     Git.run(folder, [<i>"rev-parse"</i>, <i>"--show-toplevel"</i>])?.trim()
 }</pre>
-<p>I can tell quite a bit about this function before reading its implementation. It needs access to Git. Git can fail. If I introduce an undeclared filesystem dependency, the compiler complains.</p>
-<p>Where this became especially useful was testing. Blood lets you substitute services using <code>provide</code>. I could create an imaginary filesystem for <code>framegaps</code> or give <code>mutant</code> a fake Git implementation with predetermined answers.</p>
-<p>No mocking library required. That was probably my favourite part of working in the language.</p>
-<h2>Windows kept things interesting</h2>
-<p>I was using Blood 0.0.26 on Windows 11. Windows support was still experimental, and I found a few rough edges.</p>
+<p>The interesting bit for me is <code>needs { Git }</code>. When I run the tool it talks to Git. In a test I can use <code>provide</code> to give it the answers I want back. If I add a file read to that function without declaring the dependency, the compiler catches it.</p>
+<h2>A few things I ran into on Windows</h2>
+<p>I was using Blood 0.0.26 on Windows 11. The in-memory tests were handy, but I’m glad I ran the tools on actual folders as well.</p>
 <ul><li>The default absolute-path check didn’t recognize <code>C:\work</code>.</li><li>In-memory filesystem tests used Unix paths.</li><li>Starting a <code>.cmd</code> or <code>.bat</code> file required going through <code>cmd /c</code>.</li><li>Directory listings could silently omit filenames containing malformed Unicode.</li></ul>
-<p>That last one is a <a href="https://github.com/anomalyco/blood/issues/3469">known issue</a>. It also means a couple of my tools can miss those files.</p>
-<p>One lesson I’m taking away from this is that I’ll always keep a set of filesystem tests running against a real temporary directory on Windows.</p>
-<p>An imaginary filesystem can be a little too well behaved.</p>
-<h2>Naturally, I wanted to put it inside Houdini</h2>
-<p>I got curious about how Blood would perform doing the kind of numerical work I encounter in VFX. I wrote a noise function that displaces points, compiled it into a DLL, and called it from a Houdini Python SOP.</p>
-<p>Then I implemented the same algorithm in Rust and VEX. All three produced bit-for-bit identical point positions.</p>
-<p>Here’s what I measured with one million points, three octaves of noise, and a 32-thread machine.</p><div class=plot><h3>Function timings</h3><p>Time spent in the noise function, excluding Houdini data transfers. Shorter is faster.</p><small>One core</small><div class=measure>Blood<span><i class="orange" style="width:94.36619718309859%"></i></span><b>134 ms</b></div><div class=measure>Rust<span><i class="" style="width:100%"></i></span><b>142 ms</b></div><small>All cores</small><div class=measure>Blood<span><i class="orange" style="width:7.042253521126761%"></i></span><b>10 ms</b></div><div class=measure>Rust<span><i class="" style="width:10.56338028169014%"></i></span><b>15 ms</b></div></div>
+<p>That last one is a <a href="https://github.com/anomalyco/blood/issues/3469">known issue</a>. It means <code>framegaps</code> and <code>exrpeek</code> can both miss a file. I’ve put more of the <a href="https://byvfx.github.io/blood-panel/using-blood.html">Windows details and workarounds</a> in the docs.</p>
+<h2>Getting Blood into Houdini</h2>
+<p>At this point I was curious if I could compile a DLL and call it from a Python SOP. I wanted to see how much time I’d spend just getting the points out of Houdini and back in.</p>
+<p>I wrote some noise to move a million points around, then wrote the same function in Rust and VEX. With three octaves of noise, all three gave me the same point positions down to the last bit.</p>
+<p>Here’s what I got on my machine, which has 32 threads.</p>
+<div class=plot><h3>Function timings</h3><p>Time spent in the noise function, excluding Houdini data transfers. Shorter is faster.</p><small>One core</small><div class=measure>Blood<span><i class="orange" style="width:94.36619718309859%"></i></span><b>134 ms</b></div><div class=measure>Rust<span><i class="" style="width:100%"></i></span><b>142 ms</b></div><small>All cores</small><div class=measure>Blood<span><i class="orange" style="width:7.042253521126761%"></i></span><b>10 ms</b></div><div class=measure>Rust<span><i class="" style="width:10.56338028169014%"></i></span><b>15 ms</b></div></div>
 <p>My Rust implementation starts new threads on each call. Blood reuses its threads. I wouldn’t read too much into that five-millisecond difference.</p>
 <div class=plot><h3>Whole Houdini nodes</h3><p>Includes the time to move points into and out of the Blood DLL.</p><small>All cores</small><div class=measure>Custom VEX<span><i class="" style="width:100%"></i></span><b>125 ms</b></div><div class=measure>Blood<span><i class="orange" style="width:16.8%"></i></span><b>21 ms</b></div><div class=measure>Native VEX<span><i class="" style="width:7.199999999999999%"></i></span><b>9 ms</b></div><p>Houdini’s native <code>noise()</code> uses a different algorithm.</p><hr><small>One core · Custom VEX only</small><strong>2,018 ms</strong></div>
-<p>About half the time spent in my Blood node goes into getting point data out of Houdini and back in.</p>
-<p>This is one experiment on one computer. The interesting result for me was that I could write a function in a language this young, load it into Houdini, and get performance in the same neighborhood as my Rust implementation.</p>
-<p>Would I replace Houdini’s native noise function with it? Probably not.</p>
-<p>Would I try it for something Houdini doesn’t already provide? Absolutely.</p>
+<p>The two numbers I was interested in were 10 ms and 21 ms. Blood took 10 ms to move the points. The whole SOP took 21 ms to cook. So in this case I spent about as much time getting the points in and out as I did running the noise.</p>
+<p>The version I wrote in VEX took 125 ms. Houdini’s own <code>noise()</code> took 9 ms. It’s a different noise algorithm, but it’s also the one I’d normally use. For this I’d stick with VEX.</p>
+<p>I’d be curious to try the DLL again with something a little heavier per point. If you want to try it on your end, the script builds the scene for you.</p>
 <a href="https://github.com/byvfx/blood-panel/blob/main/tools/houdini/compare_in_houdini.py">View the benchmark implementation ↗</a>
 <h2>Would I use Blood again?</h2>
-<p>For small, independent tools, yes.</p>
-<p>The compiler diagnostics were good. I enjoyed writing tests. Explicit dependencies and failures made it easier to reason about what the programs were doing.</p>
-<p>There are still breaking changes, an experimental Windows implementation, and a relatively small ecosystem. I’m comfortable using it for things I can afford to rebuild. I’ll give it some more time before putting it into anything that other people depend on every day.</p>
-<p>In the meantime, I have eight utilities I wanted anyway.</p><p>That’s a pretty good outcome for three days of curiosity.</p>
+<p>Yeah, for small tools like these. I liked the compiler messages and I’d miss being able to swap out the filesystem so easily in a test.</p>
+<p>Windows support was still experimental when I tried it, and things were changing pretty quickly between releases. I’m fine rebuilding a few tools for myself. I’d give it some time before putting it into a pipeline other artists depend on.</p>
 <h2>Project links</h2><div class=links><a href="https://github.com/byvfx/blood-panel">Source code ↗</a><a href="https://byvfx.github.io/blood-panel/">Documentation ↗</a><a href="https://github.com/byvfx/blood-panel/releases/latest">Releases ↗</a><a href="https://github.com/anomalyco/blood">Blood language ↗</a></div>
 </article></main><footer><a href="/#notes">← Field notes</a><small>BYVFX / 001</small></footer>
 <script>
